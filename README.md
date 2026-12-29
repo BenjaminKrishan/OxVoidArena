@@ -34,6 +34,16 @@ FiveM OX server — **OX Core + ox_lib + ox_inventory + ox_target + illenium-app
 | MySQL 8.0 / 8.4 | ❌ ox_core eken reject wenawa (MariaDB witharai support) |
 
 - Windows: MariaDB 11.4 LTS direct install karanna (https://mariadb.com/downloads/) — XAMPP eke ena MariaDB (10.4/10.11) eken run wenne na, e nisa XAMPP database eka wenuwata MariaDB 11.4 standalone install karanna
+
+#### XAMPP use karanne nam (Windows)
+
+XAMPP eka **Apache + phpMyAdmin walata witharak** use karala, database engine eka MariaDB 11.4 standalone ekakin replace karanna:
+
+1. (Database data ona nam) phpMyAdmin eken `oxvoidarena` DB eka Export කරගන්න, ita passe XAMPP Control Panel eke **MySQL → Stop** කරන්න. Port 3306 free wenna `services.msc` eke XAMPP MySQL service eka thiyenam Stop/Disable කරන්න.
+2. mariadb.com → Downloads → **MariaDB Server 11.4 LTS** → Windows x86_64 MSI එක download කරලා install කරන්න: port `3306`, root password එකක් danna (mathaka thiyaganna — server.cfg walata ona), service auto-start tick කරන්න.
+3. phpMyAdmin use karanna nam `C:\xampp\phpMyAdmin\config.inc.php` file eke password line eka aluth root password ekata update කරලා, XAMPP Apache Start කරන්න → `localhost/phpmyadmin`. (HeidiSQL unath use karanna puluwan — MariaDB installer eke optional component ekak.)
+4. phpMyAdmin → Databases → `oxvoidarena` create (collation `utf8mb4_unicode_ci`) → eka select කරලා **Import** tab eken `database.sql` choose කරලා Go කරන්න.
+5. `server.cfg` eke `mysql_connection_string` walata aluth password eka danna. phpMyAdmin home screen eke "Server version: 11.4.x-MariaDB" kiyala penna ona — ethakota FiveM server eka restart karanna, ox_core error eka nathuwa enna ona.
 - Linux: MariaDB 11.4+ repo eken install karanna (`sudo apt install mariadb-server` package eka oyage distro eken 11.4+ denawada balanna)
 
 ### 3. Database eka hadaganna
