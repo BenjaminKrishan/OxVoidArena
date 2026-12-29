@@ -1,0 +1,7 @@
+# FXServer runtime / logs (server eka run karaddi hadenawa)
+cache/
+logs/
+*.log
+txData/
+server.log
+citizen/
