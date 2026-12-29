@@ -25,7 +25,16 @@ FiveM OX server — **OX Core + ox_lib + ox_inventory + ox_target + illenium-app
 
 ### 2. MySQL / MariaDB install karanna
 
-- Windows: XAMPP install karala MySQL start karanna
+**Recommended: MariaDB 10.11 LTS / 11.4 LTS** (OX official recommendation — MySQL walata wada compatibility + performance hodai). **MySQL 8.0.x / 8.4 LTS** unath support wenawa (oxmysql + mysql2 driver eken).
+
+| Version | Status |
+|---|---|
+| MariaDB 10.11 LTS / 11.4 LTS | ✅ Best choice |
+| MySQL 8.0.x / 8.4 LTS | ✅ Support wenawa |
+| MariaDB 10.4+ / MySQL 5.7 | ⚠️ Wada karanawa, eth EOL (updates na) — aluth server ekata hoda na |
+| MariaDB 10.3- / MySQL 5.6- | ❌ Support na (JSON defaults wage features na) |
+
+- Windows: MariaDB direct install karanna (https://mariadb.com/downloads/) — test karanna witharak XAMPP eke MariaDB unath wada karanawa
 - Linux: `sudo apt install mariadb-server` wage
 
 ### 3. Database eka hadaganna
