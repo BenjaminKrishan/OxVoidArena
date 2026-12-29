@@ -1,6 +1,6 @@
 # OxVoidArena
 
-FiveM OX server — **OX Core + ox_lib + ox_inventory + ox_target + ox_appearance** resources dala, run karanna ready widiyata hadala thiyenawa.
+FiveM OX server — **OX Core + ox_lib + ox_inventory + ox_target + illenium-appearance** resources dala, run karanna ready widiyata hadala thiyenawa.
 
 ## Athule thiyena resources
 
@@ -11,11 +11,10 @@ FiveM OX server — **OX Core + ox_lib + ox_inventory + ox_target + ox_appearanc
 | ox_core | v1.5.14 | `resources/[ox]/ox_core` | Framework eka (character select, accounts, groups...) |
 | ox_inventory | v2.48.3 | `resources/[ox]/ox_inventory` | Inventory system |
 | ox_target | v1.18.1 | `resources/[ox]/ox_target` | Eye target |
-| ox_appearance | v1.0.1 | `resources/[ox]/ox_appearance` | Clothing shops + outfits (Lua only) |
+| illenium-appearance | v6.0.1 | `resources/[ox]/illenium-appearance` | Clothing/barber/tattoo shops, outfits, character creator (ox_core mode) |
 | oxmysql | v2.15.0 | `resources/[ox]/oxmysql` | OX walata ona MySQL dependency — nathuwa server start wenne na |
-| fivem-appearance | v1.3.1 | `resources/[standalone]/fivem-appearance` | ox_appearance eke UI eka (clothing menu) |
 
-> **ox_appearance note:** Overextended eke official `ox_appearance` GitHub repo eka dan 404 (removed). Ethakota version eka mirror ekakin verified copy ekak damma (fxmanifest eke author/repository fields original ewa). Anith serama official release versions walin source build karapuwa — web UIs sahithawa build karala thiyenawa.
+> **appearance note:** කලින් තිබ්බ ox_appearance වෙනුවට dan **illenium-appearance v6.0.1** dala thiyenawa. Meeka ox_core mode auto-detect karanawa (`illenium:framework "ox"` kiyala server.cfg eke explicit set karala thiyenawa). Tables `playerskins`, `player_outfits` wage ewa `database.sql` eke import wenawa, nathnam resource eka start unama auto-create wenawa. Anith serama official release versions walin source build karapuwa — web UIs sahithawa build karala thiyenawa.
 
 ## Server eka run karana widiya
 
@@ -37,7 +36,7 @@ FiveM OX server — **OX Core + ox_lib + ox_inventory + ox_target + ox_appearanc
 mysql -u root -p < database.sql
 ```
 
-Meeka `oxvoidarena` kiyala database ekak hadala, OX Core tables (users, characters, accounts, ox_inventory...) serama danawa.
+Meeka `oxvoidarena` kiyala database ekak hadala, OX Core tables (users, characters, accounts, ox_inventory...) huruan illenium-appearance tables (playerskins, player_outfits...) serama danawa.
 
 ### 4. server.cfg edit karanna
 
@@ -86,7 +85,7 @@ connect 127.0.0.1:30120
 - Character select screen eka enawa → character ekak create karanna
 - **Inventory:** game Settings → Keybinds wala inventory key eka balanna (default F2)
 - **Target:** item/object ekak dakiddi target key (default right Alt) obala balanna
-- **Clothing shop:** los santos clothing stores wala marker ekata yanna → ox_appearance menu eka open karanna
+- **Clothing shop:** clothing store ekakata yanna → ox_target (right Alt) / `[E]` prompt eken menu eka open karanna. `/pedmenu` command ekenuth menu ekata yanna puluwan
 
 ## Folder structure
 
@@ -95,11 +94,9 @@ OxVoidArena/
 ├── server.cfg                      <- config (license key + mysql + ensures)
 ├── database.sql                    <- import karanna ona DB file eka
 └── resources/
-    ├── [ox]/
-    │   ├── ox_lib/  cfxlua-require/  ox_core/  ox_inventory/
-    │   ├── ox_target/  ox_appearance/  oxmysql/
-    └── [standalone]/
-        └── fivem-appearance/
+    └── [ox]/
+        ├── ox_lib/  cfxlua-require/  ox_core/  ox_inventory/
+        └── ox_target/  illenium-appearance/  oxmysql/
 ```
 
 ## Troubleshooting
@@ -110,8 +107,8 @@ OxVoidArena/
 | Server start wela inventory open wenne na | `inventory:framework` convar eka "ox" da balanna (server.cfg eke setr karala thiyenawa), ox_inventory ox_core ta passe start wenawada balanna |
 | Database connect error | `mysql_connection_string` password/user/db name match wenawada balanna; MySQL server eka on da balanna |
 | `OneSync` error | `set onesync infinity` server.cfg eke thiyenna ona (already thiyenawa), anith `set onesync` lines nathda balanna |
-| Clothing menu blank | `fivem-appearance` resource eka start wenawada console eke balanna (`ensure ox_appearance` ta kalin start wenna ona) |
+| Clothing menu blank / skin save wenne na | Console eke `illenium-appearance` start wenawada balanna; `playerskins` table eka DB eke thiyenawada balanna (database.sql import karanna / auto-create wenawa) |
 
 ## Versions / credits
 
-Overextended projects (LGPL-3.0 / GPL licences athule): [ox_lib](https://github.com/overextended/ox_lib), [ox_core](https://github.com/overextended/ox_core), [ox_inventory](https://github.com/overextended/ox_inventory), [ox_target](https://github.com/overextended/ox_target), [oxmysql](https://github.com/overextended/oxmysql) · [fivem-appearance](https://github.com/pedr0fontoura/fivem-appearance) by pedr0fontoura.
+Overextended projects (LGPL-3.0 / GPL licences athule): [ox_lib](https://github.com/overextended/ox_lib), [ox_core](https://github.com/overextended/ox_core), [ox_inventory](https://github.com/overextended/ox_inventory), [ox_target](https://github.com/overextended/ox_target), [oxmysql](https://github.com/overextended/oxmysql) · [illenium-appearance](https://github.com/iLLeniumStudios/illenium-appearance) (based on fivem-appearance).
