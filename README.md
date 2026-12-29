@@ -25,17 +25,16 @@ FiveM OX server — **OX Core + ox_lib + ox_inventory + ox_target + illenium-app
 
 ### 2. MySQL / MariaDB install karanna
 
-**Recommended: MariaDB 10.11 LTS / 11.4 LTS** (OX official recommendation — MySQL walata wada compatibility + performance hodai). **MySQL 8.0.x / 8.4 LTS** unath support wenawa (oxmysql + mysql2 driver eken).
+**MariaDB 11.4+ ona — meka hard requirement ekak.** ox_core v1.5.14 startup eke database version check karanawa: MariaDB 11.4 walata adu version ekak (10.x wage) hoda MySQL eka hoda, *"is not supported. Install MariaDB 11.4+"* kiyala error ekak print karala, DB pool eka initialize karanne nathuwa return wenawa (character/login system wada karanne na). MySQL 8.0/8.4 unath ox_core eken reject wenawa — MariaDB 11.4 LTS (nathnam newer LTS) thamai use karanna puluwan eka.
 
 | Version | Status |
 |---|---|
-| MariaDB 10.11 LTS / 11.4 LTS | ✅ Best choice |
-| MySQL 8.0.x / 8.4 LTS | ✅ Support wenawa |
-| MariaDB 10.4+ / MySQL 5.7 | ⚠️ Wada karanawa, eth EOL (updates na) — aluth server ekata hoda na |
-| MariaDB 10.3- / MySQL 5.6- | ❌ Support na (JSON defaults wage features na) |
+| MariaDB 11.4 LTS / newer (11.8 LTS) | ✅ Required / best choice |
+| MariaDB 10.11 / 10.4 (XAMPP wala ena eka) | ❌ ox_core "not supported" error — DB pool hadenna na |
+| MySQL 8.0 / 8.4 | ❌ ox_core eken reject wenawa (MariaDB witharai support) |
 
-- Windows: MariaDB direct install karanna (https://mariadb.com/downloads/) — test karanna witharak XAMPP eke MariaDB unath wada karanawa
-- Linux: `sudo apt install mariadb-server` wage
+- Windows: MariaDB 11.4 LTS direct install karanna (https://mariadb.com/downloads/) — XAMPP eke ena MariaDB (10.4/10.11) eken run wenne na, e nisa XAMPP database eka wenuwata MariaDB 11.4 standalone install karanna
+- Linux: MariaDB 11.4+ repo eken install karanna (`sudo apt install mariadb-server` package eka oyage distro eken 11.4+ denawada balanna)
 
 ### 3. Database eka hadaganna
 
@@ -114,6 +113,8 @@ OxVoidArena/
 |---|---|
 | `Unable to load UI` (ox_lib) | ox_lib web build eka na. Me repo eke build karala thiyenawa — `resources/[ox]/ox_lib/dist/web/` thiyenawa kiyala check karanna |
 | Server start wela inventory open wenne na | `inventory:framework` convar eka "ox" da balanna (server.cfg eke setr karala thiyenawa), ox_inventory ox_core ta passe start wenawada balanna |
+| ox_core: "10.x-MariaDB is not supported. Install MariaDB 11.4+" | MariaDB 11.4+ walata update karanna — 10.x (XAMPP) / MySQL hoda ox_core DB pool eka initialize wenne na |
+| ox_inventory warning: "ox_target is not loaded - it should start before ox_inventory" | server.cfg eke `ensure ox_target` ox_inventory ta kalin danna (me repo eke cfg eke correct order eka thiyenawa) |
 | Database connect error | `mysql_connection_string` password/user/db name match wenawada balanna; MySQL server eka on da balanna |
 | `OneSync` error | `set onesync infinity` server.cfg eke thiyenna ona (already thiyenawa), anith `set onesync` lines nathda balanna |
 | Clothing menu blank / skin save wenne na | Console eke `illenium-appearance` start wenawada balanna; `playerskins` table eka DB eke thiyenawada balanna (database.sql import karanna / auto-create wenawa) |
